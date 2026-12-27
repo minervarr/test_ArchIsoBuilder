@@ -1,0 +1,3 @@
+auth_token = "FAKE-TOKEN-0123456789"
+name = "x"
+app_secret   =   "FAKE-APP-SECRET"

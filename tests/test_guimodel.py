@@ -8,7 +8,7 @@ from pathlib import Path
 
 # Split layout: the program lives in the sibling repository src_ArchIsoBuilder (env AIC_SRC_DIR).
 REPO = Path(os.environ.get("AIC_SRC_DIR") or Path(__file__).resolve().parents[2] / "src_ArchIsoBuilder")
-sys.path.insert(0, str(REPO / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "reference_python"))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 
 from archiso_frontends import guimodel

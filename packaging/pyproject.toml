@@ -1,5 +1,6 @@
 # Developer packaging reference (moved out of src_ArchIsoBuilder). Not a release.
-# The core is src_ArchIsoBuilder/src/archiso_creation; the front ends are ../tools/archiso_frontends.
+# The Python core is the reference copy ../reference_python/archiso_creation (the shipping core is C++, in
+# src_ArchIsoBuilder); the front ends are ../tools/archiso_frontends.
 [build-system]
 requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
@@ -19,7 +20,7 @@ minerva-iso = "archiso_frontends.cli:main"
 minerva-iso-gui = "archiso_frontends.gui:main"
 
 [tool.setuptools.packages.find]
-where = ["../tools", "../../src_ArchIsoBuilder/src"]
+where = ["../tools", "../reference_python"]
 
 [tool.setuptools.package-data]
 archiso_creation = []

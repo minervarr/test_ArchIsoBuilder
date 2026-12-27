@@ -1,0 +1,10 @@
+// fixture waybar config with comments
+{
+  "layer": "top", /* block */
+  "url": "http://example.org // not a comment",
+  "modules-right": ["pulseaudio", "clock"],
+  "pulseaudio": {
+    "on-click": "pwvucontrol", // CachyOS only
+    "format": "中 {volume}%"
+  }
+}

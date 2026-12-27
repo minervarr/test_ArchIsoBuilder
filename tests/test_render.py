@@ -9,12 +9,15 @@ from pathlib import Path
 
 # Split layout: the program lives in the sibling repository src_ArchIsoBuilder (env AIC_SRC_DIR).
 REPO = Path(os.environ.get("AIC_SRC_DIR") or Path(__file__).resolve().parents[2] / "src_ArchIsoBuilder")
-sys.path.insert(0, str(REPO / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "reference_python"))
 
 from archiso_creation.build import find_toolchain, toolchain_share
 from archiso_creation.profiles import find_profile, load_profile
+from archiso_creation import render as _render_module
 from archiso_creation.render import SOURCE_FILES, render, snapshot_source
 from archiso_creation.util import strip_jsonc
+
+_render_module.ASSETS = REPO / "assets"
 
 class ProfileTests(unittest.TestCase):
     @classmethod
